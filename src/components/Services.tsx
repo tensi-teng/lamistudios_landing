@@ -24,17 +24,14 @@ type Tab = {
   label: string;
   image: string;
   imageAlt: string;
-  /** Tailwind object-position for the panel art. */
-  imagePosition: string;
   features: Feature[];
 };
 
 const tabs: Tab[] = [
   {
     label: "For Individuals",
-    image: "/images/camera.png",
-    imageAlt: "A professional mirrorless camera with a zoom lens",
-    imagePosition: "object-center p-6",
+    image: "/images/camera-full.jpg",
+    imageAlt: "A hand holding a professional camera, shown in full",
     features: [
       {
         title: "Photography Sessions",
@@ -66,7 +63,6 @@ const tabs: Tab[] = [
     label: "For Companies",
     image: "/images/hand-phone-video.png",
     imageAlt: "A hand holding a phone with the camera app recording a conference",
-    imagePosition: "object-bottom",
     features: [
       {
         title: "Brand & Product Shoots",
@@ -182,15 +178,19 @@ export function Services() {
 
           <div
             key={`image-${active}`}
-            className="animate-rise relative mt-5 h-[300px] overflow-hidden rounded-[28px] bg-gradient-to-b from-[#f4f1fd] to-[#fdf1ea] lg:mt-0 lg:h-[min(520px,62vh)] lg:rounded-[36px]"
+            className="animate-rise relative mt-5 h-[460px] overflow-hidden rounded-[28px] bg-gradient-to-b from-[#f4f1fd] to-[#fdf1ea] lg:mt-0 lg:h-[min(560px,68vh)] lg:rounded-[36px]"
           >
-            <Image
-              src={tab.image}
-              alt={tab.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 400px, 100vw"
-              className={`object-contain ${tab.imagePosition}`}
-            />
+            <div className="absolute inset-3 lg:inset-5">
+              <Image
+                src={tab.image}
+                alt={tab.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className={`object-contain object-center ${
+                  tab.image.endsWith(".jpg") ? "mix-blend-multiply" : ""
+                }`}
+              />
+            </div>
           </div>
 
           <div key={`features-${active}`} className="animate-rise mt-4 grid gap-4 sm:grid-cols-2 lg:mt-0 lg:gap-3">
